@@ -269,6 +269,20 @@ export default function App() {
           <ul className="lista-projetos">
             {t.projects.items.map((project) => (
               <li key={project.name}>
+                {project.preview ? (
+                  <div className="proj-preview">
+                    <img
+                      src={project.preview}
+                      alt={`Preview de ${project.name}`}
+                      loading="lazy"
+                      decoding="async"
+                      onError={(event) => {
+                        const frame = event.currentTarget.closest('.proj-preview')
+                        if (frame instanceof HTMLElement) frame.hidden = true
+                      }}
+                    />
+                  </div>
+                ) : null}
                 {project.icon ? (
                   <img
                     className="proj-logo"

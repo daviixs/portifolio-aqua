@@ -3,6 +3,7 @@ export type Project = {
   description: string
   tags: string[]
   icon?: string
+  preview?: string
   badge?: string
   liveUrl?: string
   githubUrl?: string
@@ -59,6 +60,7 @@ export const projects: Project[] = [
       'App local-first de foco com Pomodoro, tarefas, projetos, relatórios e webhooks. React + Fastify + SQLite.',
     tags: ['React', 'Fastify', 'TypeScript', 'SQLite'],
     icon: '/icons/projects/foucusly.png',
+    preview: '/gifs/focusly.gif',
     liveUrl: 'https://daviixs.github.io/foucusly/',
     githubUrl: 'https://github.com/daviixs/foucusly',
   },
@@ -68,6 +70,7 @@ export const projects: Project[] = [
       'Transforma o celular em mouse e teclado sem fio no Mac/PC pela Wi-Fi local, com app Expo e agente em Rust.',
     tags: ['React Native', 'Rust', 'Expo', 'Swift'],
     icon: '/icons/projects/connectmouse.png',
+    preview: '/gifs/connectmouse.gif',
     liveUrl: 'https://connectmouse.davixs.com.br',
     githubUrl: 'https://github.com/daviixs/wifi-mouse',
   },
@@ -77,6 +80,7 @@ export const projects: Project[] = [
       'Plataforma de bio links com página personalizável, design moderno e gestão simples de links.',
     tags: ['NestJS', 'Supabase', 'PostgreSQL'],
     icon: '/icons/projects/bio4dev.png',
+    preview: '/gifs/bio4dev.gif',
     liveUrl: 'https://bio4dev.davixs.com.br/',
     frontendUrl: 'https://github.com/daviixs/front-bio4dev',
     backendUrl: 'https://github.com/daviixs/api-bio4dev',
@@ -87,6 +91,7 @@ export const projects: Project[] = [
       'Sorteios de amigo secreto com wishlist, código único, aprovação do organizador e resultado por e-mail.',
     tags: ['NestJS', 'React', 'TypeScript'],
     icon: '/icons/projects/amigooculto.png',
+    preview: '/gifs/amigooculto.gif',
     liveUrl: 'https://amigooculto.site/',
     frontendUrl: 'https://github.com/daviixs/front-amigoocult0',
     backendUrl: 'https://github.com/daviixs/api-amigooculto',
@@ -97,6 +102,7 @@ export const projects: Project[] = [
       'Gestão acadêmica com prazos, editais e cronogramas unificados, mais lembretes por e-mail.',
     tags: ['Spring Boot', 'React', 'Redis', 'Docker'],
     icon: '/icons/projects/calendario.png',
+    preview: '/gifs/calendario.gif',
     liveUrl: 'https://fatec-listadeatividades.vercel.app',
     githubUrl: 'https://github.com/daviixs/fatec-listadeatividades',
   },
