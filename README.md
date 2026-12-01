@@ -37,3 +37,8 @@ Edite `src/data/content.ts` para atualizar bio, projetos, experiências, depoime
 | `bun run build` | build de produção |
 | `bun run preview` | preview do build |
 | `bun run lint` | oxlint |
+
+## Idiomas
+
+O site detecta o idioma do navegador e oferece troca PT/EN na menubar.
+Rotas amigáveis: `/pt-br` e `/en`.
