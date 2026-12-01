@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { playSound, unlockAudio } from './audio/systemSounds'
+import { AboutThisMac } from './components/AboutThisMac'
+import { BootSplash } from './components/BootSplash'
 import { DesktopIcons } from './components/DesktopIcons'
 import { DesktopMarquee } from './components/DesktopMarquee'
 import { Dock } from './components/Dock'
@@ -11,6 +14,7 @@ import { useLanguage } from './i18n/LanguageContext'
 
 const ALL_WINDOWS: WindowId[] = [
   'sobre',
+  'mac',
   'changelog',
   'projetos',
   'experiencia',
@@ -24,6 +28,7 @@ const DEFAULT_OPEN: WindowId[] = ['experiencia', 'sobre']
 
 const LAYOUT: Record<WindowId, { x: number; y: number; w: string }> = {
   sobre: { x: 52, y: 4, w: '560px' },
+  mac: { x: 36, y: 10, w: '400px' },
   changelog: { x: 36, y: 8, w: '620px' },
   projetos: { x: 14, y: 2, w: '640px' },
   experiencia: { x: 12, y: 4, w: '560px' },
@@ -75,15 +80,19 @@ export default function App() {
 
   const openWindow = useCallback(
     (id: WindowId) => {
+      void unlockAudio()
+      playSound(open.has(id) ? 'tick' : 'open')
       setOpen((prev) => new Set(prev).add(id))
       setMaximized((m) => ({ ...m, [id]: false }))
       focus(id)
     },
-    [focus],
+    [focus, open],
   )
 
   const closeWindow = useCallback(
     (id: WindowId) => {
+      void unlockAudio()
+      playSound('close')
       setOpen((prev) => {
         const next = new Set(prev)
         next.delete(id)
@@ -94,7 +103,7 @@ export default function App() {
         if (current !== id) return current
         const remaining = dockItems
           .map((d) => d.id)
-          .concat('changelog' as WindowId)
+          .concat('changelog' as WindowId, 'mac' as WindowId)
           .filter((w) => w !== id && open.has(w))
         return remaining[remaining.length - 1] ?? 'sobre'
       })
@@ -104,7 +113,7 @@ export default function App() {
 
   useEffect(() => {
     if (!desktopMode) {
-      setOpen(new Set(ALL_WINDOWS))
+      setOpen(new Set(ALL_WINDOWS.filter((id) => id !== 'mac')))
       setPositions({})
       setMaximized({})
       return
@@ -159,7 +168,8 @@ export default function App() {
   })
 
   return (
-    <>
+    <div className="app-shell">
+      <BootSplash />
       <MenuBar
         appTitle={appTitle}
         desktopMode={desktopMode}
@@ -169,7 +179,7 @@ export default function App() {
           active && setMaximized((m) => ({ ...m, [active]: !m[active] }))
         }
         onShowAll={() => {
-          setOpen(new Set(ALL_WINDOWS))
+          setOpen(new Set(ALL_WINDOWS.filter((id) => id !== 'mac')))
         }}
         onArrange={() => setPositions({})}
       />
@@ -177,6 +187,12 @@ export default function App() {
       <main className="desktop" id="desktop">
         <DesktopMarquee enabled={desktopMode} />
         <DesktopIcons onOpenSection={openWindow} />
+
+        {desktopMode ? (
+          <Window {...windowProps('mac')} className="mac" contentClassName="mac-jc">
+            <AboutThisMac />
+          </Window>
+        ) : null}
 
         <Window {...windowProps('sobre')} contentClassName="sobre">
           <figure className="foto">
@@ -434,6 +450,9 @@ export default function App() {
               {profile.email}
             </a>
             <div className="socials">
+              <a className="btn btn-primary" href={profile.cvUrl} download>
+                {t.contact.downloadCv}
+              </a>
               <a className="btn" href={profile.github} target="_blank" rel="noreferrer">
                 GitHub
               </a>
@@ -450,6 +469,6 @@ export default function App() {
         openIds={desktopMode ? open : new Set(dockItems.map((d) => d.id))}
         onOpen={openWindow}
       />
-    </>
+    </div>
   )
 }

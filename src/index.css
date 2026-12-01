@@ -76,6 +76,121 @@ html {
   scroll-padding-top: 34px;
 }
 
+.app-shell {
+  animation: app-reveal 1.15s var(--movimento-curva) both;
+}
+
+@keyframes app-reveal {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.boot-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 35%, rgba(255, 255, 255, 0.28), transparent 62%),
+    linear-gradient(165deg, var(--cor-fundo-escuro), var(--cor-fundo) 45%, var(--cor-fundo-claro));
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 20, 70, 0.45);
+  opacity: 0;
+  transform: scale(1.02);
+  transition:
+    opacity 0.45s var(--movimento-curva),
+    transform 0.55s var(--movimento-curva),
+    filter 0.45s var(--movimento-curva);
+  pointer-events: none;
+}
+
+.boot-splash--in,
+.boot-splash--hold {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.boot-splash--out {
+  opacity: 0;
+  transform: scale(0.985);
+  filter: blur(8px);
+}
+
+.boot-splash__glow {
+  position: absolute;
+  inset: 18% 20% 30%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.boot-splash__icon {
+  position: relative;
+  width: 96px;
+  height: auto;
+  filter: var(--sombra-icone);
+  animation: boot-float 1.4s ease-in-out infinite alternate;
+}
+
+.boot-splash__name {
+  position: relative;
+  margin: 6px 0 0;
+  font: 850 clamp(28px, 5vw, 40px) / 1 var(--fonte-titulo);
+  letter-spacing: -0.03em;
+}
+
+.boot-splash__label {
+  position: relative;
+  margin: 0;
+  font: 700 12px / 1.2 var(--fonte-ui);
+  opacity: 0.88;
+}
+
+.boot-splash__bar {
+  position: relative;
+  width: min(180px, 46vw);
+  height: 8px;
+  margin-top: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(10, 40, 100, 0.28);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.boot-splash__bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b9defb, #74b6f1 40%, var(--cor-aqua) 55%, #b4e4ff);
+  animation: boot-load 1.05s var(--movimento-curva) 0.15s forwards;
+}
+
+@keyframes boot-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes boot-load {
+  to {
+    width: 100%;
+  }
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -313,11 +428,24 @@ html.area .desktop .janela {
   font-size: 13px;
 }
 
-.menubar .marca {
+.menubar .marca,
+.menubar .marca-btn {
   display: flex;
   align-items: center;
   padding: 0 8px 0 2px;
   text-decoration: none;
+  height: var(--barra);
+  background: none;
+  border: 0;
+}
+
+.menu li > *.com-check::before {
+  content: '✓';
+  display: inline-block;
+  width: 14px;
+  margin-left: -14px;
+  margin-right: 4px;
+  font-size: 11px;
 }
 
 .menubar__icon {
@@ -1192,7 +1320,10 @@ html.area .janela:not(.ativa) .semaforo button {
 .dock .dock-lixeira {
   position: relative;
   display: block;
-  pointer-events: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
 }
 
 .dock .dock-lixeira span {
@@ -1208,6 +1339,11 @@ html.area .janela:not(.ativa) .semaforo button {
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
+}
+
+.dock .dock-lixeira:hover span,
+.dock .dock-lixeira:focus-visible span {
+  opacity: 1;
 }
 
 .dock a {
@@ -1442,11 +1578,83 @@ html.area .janela.abrindo {
   }
 }
 
+/* About This Mac */
+html:not(.area) #mac {
+  display: none !important;
+}
+
+.mac .mac-jc {
+  text-align: center;
+}
+
+.mac-about {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.mac-palco {
+  width: 220px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.mac-palco canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mac-palco--static img {
+  width: 150px;
+  height: auto;
+  filter: var(--sombra-icone);
+}
+
+.mac-dica {
+  font-size: 11px;
+  color: var(--cor-texto-suave);
+}
+
+.mac-nome {
+  margin-top: 8px;
+  font: 850 24px/1.1 var(--fonte-titulo);
+  letter-spacing: -0.02em;
+}
+
+.mac-versao {
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+}
+
+.mac-ficha {
+  width: max-content;
+  max-width: 100%;
+  margin: 12px auto 8px;
+}
+
+.mac-c {
+  font-size: 11px;
+  color: var(--cor-texto-suave);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .app-shell {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .boot-splash {
+    display: none !important;
   }
 }

@@ -40,6 +40,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/davi-xavier-silva/',
   website: 'https://davixs.com.br',
   email: 'xaviersilvadavi@gmail.com',
+  cvUrl: '/cv/curriculo-davi-xavier-fullstack.pdf',
 }
 
 export const projects: Project[] = [
@@ -319,6 +320,7 @@ Desenvolvemos uma solução de visão computacional para controle de fluxo de pe
 
 export type WindowId =
   | 'sobre'
+  | 'mac'
   | 'changelog'
   | 'projetos'
   | 'experiencia'

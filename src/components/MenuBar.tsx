@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { isMuted, playSound, setMuted, unlockAudio } from '../audio/systemSounds'
 import { dockItems, type WindowId } from '../data/content'
 import { useLanguage } from '../i18n/LanguageContext'
 import type { Locale } from '../i18n/translations'
@@ -25,7 +26,8 @@ export function MenuBar({
 }: Props) {
   const { locale, setLocale, t } = useLanguage()
   const [clock, setClock] = useState('')
-  const [openMenu, setOpenMenu] = useState<'ir' | 'janela' | null>(null)
+  const [openMenu, setOpenMenu] = useState<'apple' | 'ir' | 'janela' | null>(null)
+  const [soundOn, setSoundOn] = useState(() => !isMuted())
   const labels = Object.fromEntries(t.dock.map((item) => [item.id, item.label])) as Record<
     WindowId,
     string
@@ -56,17 +58,49 @@ export function MenuBar({
 
   return (
     <header className="menubar">
-      <a
-        className="marca"
-        href="#sobre"
-        aria-label={t.windows.sobre}
-        onClick={(e) => {
-          e.preventDefault()
-          onOpen('sobre')
-        }}
-      >
-        <AquaIcon name="imac" label={t.windows.sobre} className="menubar__icon" />
-      </a>
+      <nav className="menu menu--apple" aria-label="Apple">
+        <button
+          type="button"
+          className="marca-btn"
+          aria-expanded={openMenu === 'apple'}
+          aria-controls="m-apple"
+          aria-label="Apple"
+          onClick={() => setOpenMenu((m) => (m === 'apple' ? null : 'apple'))}
+        >
+          <AquaIcon name="imac" label="Apple" className="menubar__icon" />
+        </button>
+        <ul id="m-apple" hidden={openMenu !== 'apple'}>
+          <li>
+            <button
+              type="button"
+              onClick={() => {
+                void unlockAudio()
+                onOpen('mac')
+                setOpenMenu(null)
+              }}
+            >
+              {t.menus.aboutThisMac}
+            </button>
+          </li>
+          <li className="sep" role="separator" />
+          <li>
+            <button
+              type="button"
+              className={soundOn ? 'com-check' : undefined}
+              onClick={() => {
+                void unlockAudio()
+                const next = !soundOn
+                setSoundOn(next)
+                setMuted(!next)
+                if (next) playSound('tick')
+                setOpenMenu(null)
+              }}
+            >
+              {t.menus.systemSound}
+            </button>
+          </li>
+        </ul>
+      </nav>
       <span className="app" aria-hidden="true">
         {appTitle}
       </span>

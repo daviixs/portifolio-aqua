@@ -27,6 +27,8 @@ export type Translation = {
     maximize: string
     showAll: string
     arrange: string
+    aboutThisMac: string
+    systemSound: string
   }
   windows: Record<WindowId, string>
   dock: { id: WindowId; label: string }[]
@@ -77,6 +79,14 @@ export type Translation = {
   }
   contact: {
     blurb: string
+    downloadCv: string
+  }
+  mac: {
+    hint: string
+    name: string
+    version: string
+    specs: { label: string; value: string }[]
+    copyright: string
   }
   calendarName: string
 }
@@ -235,9 +245,12 @@ export const translations: Record<Locale, Translation> = {
       maximize: 'Ampliar',
       showAll: 'Mostrar todas',
       arrange: 'Arrumar janelas',
+      aboutThisMac: 'Sobre este Mac…',
+      systemSound: 'Som do sistema',
     },
     windows: {
       sobre: 'Sobre',
+      mac: 'Sobre este Mac',
       changelog: 'changelog.md',
       projetos: 'Projetos',
       experiencia: 'Experiência',
@@ -294,6 +307,20 @@ export const translations: Record<Locale, Translation> = {
     },
     contact: {
       blurb: 'Quer conversar sobre um projeto, vaga ou ideia?',
+      downloadCv: 'Baixar currículo (PDF)',
+    },
+    mac: {
+      hint: 'arraste para girar',
+      name: 'daviixs',
+      version: 'Versão Aqua',
+      specs: [
+        { label: 'Processador', value: 'Full Stack · Node + React Native' },
+        { label: 'Memória', value: '~2 anos de XP' },
+        { label: 'Disco', value: 'ADS · FATEC Franca' },
+        { label: 'Gráficos', value: 'Tailwind Aqua GPU' },
+        { label: 'Feito com', value: 'Bun, React, Vite' },
+      ],
+      copyright: '© 2026 Davi Xavier',
     },
     calendarName: 'Seu Calendário Acadêmico',
   },
@@ -311,9 +338,12 @@ export const translations: Record<Locale, Translation> = {
       maximize: 'Zoom',
       showAll: 'Show all',
       arrange: 'Arrange windows',
+      aboutThisMac: 'About This Mac…',
+      systemSound: 'System sound',
     },
     windows: {
       sobre: 'About',
+      mac: 'About This Mac',
       changelog: 'changelog.md',
       projetos: 'Projects',
       experiencia: 'Experience',
@@ -380,6 +410,20 @@ export const translations: Record<Locale, Translation> = {
     },
     contact: {
       blurb: 'Want to talk about a project, role, or idea?',
+      downloadCv: 'Download resume (PDF)',
+    },
+    mac: {
+      hint: 'drag to rotate',
+      name: 'daviixs',
+      version: 'Aqua Edition',
+      specs: [
+        { label: 'Processor', value: 'Full Stack · Node + React Native' },
+        { label: 'Memory', value: '~2 years of XP' },
+        { label: 'Storage', value: 'ADS · FATEC Franca' },
+        { label: 'Graphics', value: 'Tailwind Aqua GPU' },
+        { label: 'Built with', value: 'Bun, React, Vite' },
+      ],
+      copyright: '© 2026 Davi Xavier',
     },
     calendarName: 'Your Academic Calendar',
   },

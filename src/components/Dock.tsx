@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { playSound, unlockAudio } from '../audio/systemSounds'
 import { dockItems, type WindowId } from '../data/content'
 import { useLanguage } from '../i18n/LanguageContext'
 import { AquaIcon } from './AquaIcon'
@@ -49,6 +50,8 @@ export function Dock({ activeId, openIds, onOpen }: Props) {
   }
 
   const handleOpen = (id: WindowId) => {
+    void unlockAudio()
+    playSound('dock')
     setBounce(id)
     onOpen(id)
   }
@@ -113,10 +116,17 @@ export function Dock({ activeId, openIds, onOpen }: Props) {
           style={{ ['--s' as string]: scales.lixeira ?? 1 }}
           data-id="lixeira"
         >
-          <span className="dock-lixeira">
+          <button
+            type="button"
+            className="dock-lixeira"
+            onClick={() => {
+              void unlockAudio()
+              playSound('error')
+            }}
+          >
             <AquaIcon name="lixeira" label="Lixeira" />
             <span>Lixeira</span>
-          </span>
+          </button>
         </li>
       </ul>
     </nav>
