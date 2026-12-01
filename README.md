@@ -28,3 +28,12 @@ Edite `src/data/content.ts` para atualizar bio, projetos, experiências, depoime
 - `src/data/content.ts` — bio, stack, projetos, experiências e posts
 - `src/i18n/` — PT/EN com detecção de idioma e troca na menubar
 - `public/icons/` — ícones Aqua, projetos e logos de tecnologias
+
+## Scripts
+
+| Comando | Descrição |
+| --- | --- |
+| `bun dev` | servidor de desenvolvimento |
+| `bun run build` | build de produção |
+| `bun run preview` | preview do build |
+| `bun run lint` | oxlint |
