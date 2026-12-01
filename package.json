@@ -24,5 +24,8 @@
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
-  }
+  },
+  "description": "Portf\u00f3lio macOS Aqua de Davi Xavier \u2014 Bun + React + Vite + Tailwind",
+  "author": "Davi Xavier",
+  "license": "MIT"
 }
