@@ -20,3 +20,11 @@ bun run preview
 ## Conteúdo
 
 Edite `src/data/content.ts` para atualizar bio, projetos, experiências, depoimentos e links.
+
+## Estrutura
+
+- `src/App.tsx` — shell do desktop Aqua (janelas, layout, modo área)
+- `src/components/` — MenuBar, Dock, Window, ícones, skyline, marquee
+- `src/data/content.ts` — bio, stack, projetos, experiências e posts
+- `src/i18n/` — PT/EN com detecção de idioma e troca na menubar
+- `public/icons/` — ícones Aqua, projetos e logos de tecnologias
