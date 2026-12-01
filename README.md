@@ -42,3 +42,10 @@ Edite `src/data/content.ts` para atualizar bio, projetos, experiências, depoime
 
 O site detecta o idioma do navegador e oferece troca PT/EN na menubar.
 Rotas amigáveis: `/pt-br` e `/en`.
+
+## Destaques
+
+- Desktop Aqua com menubar, janelas arrastáveis e Dock
+- Contribution Skyline com contribuições do GitHub
+- Seleção retangular ao arrastar na área de trabalho
+- Ícones e cursores no estilo Classic Mac OS X
