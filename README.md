@@ -49,3 +49,7 @@ Rotas amigáveis: `/pt-br` e `/en`.
 - Contribution Skyline com contribuições do GitHub
 - Seleção retangular ao arrastar na área de trabalho
 - Ícones e cursores no estilo Classic Mac OS X
+
+## Deploy
+
+Build estático (`bun run build`). Publique a pasta `dist` em qualquer host estático (Vercel, Netlify, GitHub Pages).
