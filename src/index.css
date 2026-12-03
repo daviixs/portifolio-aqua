@@ -72,22 +72,28 @@
 }
 
 html {
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 34px;
 }
 
 .app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
   animation: app-reveal 1.15s var(--movimento-curva) both;
 }
 
 @keyframes app-reveal {
   from {
     opacity: 0;
-    filter: blur(6px);
   }
   to {
     opacity: 1;
-    filter: blur(0);
   }
 }
 
@@ -193,14 +199,18 @@ html {
 
 body {
   margin: 0;
-  min-height: 100vh;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
   color: var(--cor-texto);
   font: 15px/1.5 var(--fonte-ui);
   background: var(--cor-fundo);
 }
 
 #root {
-  min-height: 100vh;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
 }
 
 img {
@@ -364,8 +374,14 @@ html.area .icones {
 
 .desktop {
   position: relative;
-  min-height: calc(100vh - var(--barra));
-  padding: 18px 12px 130px;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: var(--barra);
+  padding: 18px 12px calc(130px + env(safe-area-inset-bottom, 0px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 .desktop-marquee {
@@ -378,6 +394,8 @@ html.area .icones {
 }
 
 html.area .desktop {
+  height: calc(100% - var(--barra));
+  overflow: hidden;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -414,8 +432,10 @@ html.area .desktop .janela {
 }
 
 .menubar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 900;
   display: flex;
   align-items: center;
@@ -1292,6 +1312,7 @@ html.area .janela:not(.ativa) .semaforo button {
   z-index: 950;
   transform: translateX(-50%);
   max-width: 100%;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   background:
     linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
     repeating-linear-gradient(
@@ -1480,9 +1501,14 @@ html.area .janela:not(.ativa) .semaforo button {
 }
 
 @media (max-width: 560px) {
+  .desktop {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+
   .dock {
     left: 0;
     right: 0;
+    bottom: 0;
     transform: none;
     border-radius: 0;
   }
@@ -1493,7 +1519,9 @@ html.area .janela:not(.ativa) .semaforo button {
     height: auto;
     padding: 6px 6px 8px;
     overflow-x: auto;
+    overflow-y: hidden;
     scrollbar-width: none;
+    overscroll-behavior: contain;
   }
 
   .dock li {
