@@ -346,6 +346,8 @@ html.area .icones {
 .icone__art {
   width: 56px;
   height: 56px;
+  overflow: hidden;
+  border-radius: 12px;
   filter: drop-shadow(0 3px 3px rgba(0, 20, 60, 0.45));
 }
 
@@ -355,6 +357,14 @@ html.area .icones {
   object-fit: contain;
   display: block;
   border-radius: 12px;
+}
+
+.icones__par .icone {
+  width: 112px;
+}
+
+.icones__par .icone__nome {
+  max-width: 108px;
 }
 
 .proj-logo {

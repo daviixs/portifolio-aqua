@@ -120,7 +120,7 @@ export const projects: Project[] = [
     description:
       'Importa conversas do WhatsApp via PDF, estrutura mensagens e permite busca por termo, autor ou data.',
     tags: ['React', 'Python', 'SQLite'],
-    icon: '/icons/projects/guardazap.png',
+    icon: '/icons/projects/guardazap-icon.png',
     githubUrl: 'https://github.com/daviixs/guardazap',
   },
 ]
