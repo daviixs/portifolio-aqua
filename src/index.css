@@ -83,7 +83,7 @@ html {
   position: absolute;
   top: var(--barra);
   right: 0;
-  bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px));
+  bottom: 0;
   left: 0;
   overflow: hidden;
   animation: app-reveal 1.15s var(--movimento-curva) both;
@@ -377,27 +377,11 @@ html.area .icones {
 .desktop {
   position: absolute;
   inset: 0;
-  padding: 18px 12px;
+  padding: 18px 12px calc(var(--dock-h) + env(safe-area-inset-bottom, 0px));
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-}
-
-.desktop-marquee {
-  position: absolute;
-  z-index: 6;
-  box-sizing: border-box;
-  border: 1px solid var(--cor-selecao, #3571d3);
-  background: color-mix(in srgb, var(--cor-selecao, #3571d3) 28%, transparent);
-  pointer-events: none;
-}
-
-html.area .desktop {
-  overflow: hidden;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
   background:
     radial-gradient(
       ellipse 150% 62% at 30% 118%,
@@ -422,6 +406,24 @@ html.area .desktop {
       var(--cor-fundo)
     );
   background-attachment: fixed;
+}
+
+.desktop-marquee {
+  position: absolute;
+  z-index: 6;
+  box-sizing: border-box;
+  border: 1px solid var(--cor-selecao, #3571d3);
+  background: color-mix(in srgb, var(--cor-selecao, #3571d3) 28%, transparent);
+  pointer-events: none;
+}
+
+html.area .desktop {
+  padding-bottom: 18px;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 html.area .desktop .janela {
@@ -1559,7 +1561,9 @@ html.area .janela {
   left: calc(var(--x, 4) * 1%);
   top: calc(var(--y, 4) * 1%);
   max-width: calc(100% - 24px);
-  max-height: calc(100% - (var(--y, 4) * 1%) - 12px);
+  max-height: calc(
+    100% - (var(--y, 4) * 1%) - var(--dock-h) - env(safe-area-inset-bottom, 0px) - 12px
+  );
   min-width: 0;
   overflow: hidden;
 }
@@ -1590,7 +1594,7 @@ html.area .janela.cheia {
   left: 12px !important;
   top: 12px !important;
   width: calc(100% - 24px) !important;
-  height: calc(100% - 24px) !important;
+  height: calc(100% - var(--dock-h) - env(safe-area-inset-bottom, 0px) - 24px) !important;
   max-height: none;
 }
 
