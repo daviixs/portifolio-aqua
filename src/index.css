@@ -29,6 +29,7 @@
   --movimento-rapido: 0.16s;
   --movimento-curva: cubic-bezier(0.2, 0.7, 0.3, 1);
   --barra: 24px;
+  --dock-h: 110px;
   --listras: repeating-linear-gradient(
     var(--cor-listra-clara) 0 2px,
     var(--cor-listra-escura) 2px 4px
@@ -73,17 +74,17 @@
 
 html {
   height: 100%;
-  height: 100dvh;
   overflow: hidden;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 34px;
 }
 
 .app-shell {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 100%;
+  position: absolute;
+  top: var(--barra);
+  right: 0;
+  bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px));
+  left: 0;
   overflow: hidden;
   animation: app-reveal 1.15s var(--movimento-curva) both;
 }
@@ -200,7 +201,7 @@ html {
 body {
   margin: 0;
   height: 100%;
-  min-height: 100%;
+  height: 100svh;
   overflow: hidden;
   color: var(--cor-texto);
   font: 15px/1.5 var(--fonte-ui);
@@ -208,8 +209,9 @@ body {
 }
 
 #root {
+  position: relative;
   height: 100%;
-  min-height: 100%;
+  height: 100svh;
   overflow: hidden;
 }
 
@@ -276,7 +278,7 @@ html.area .icones {
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  max-height: calc(100% - 140px);
+  max-height: calc(100% - var(--dock-h) - 24px);
   pointer-events: none;
 }
 
@@ -373,11 +375,9 @@ html.area .icones {
 }
 
 .desktop {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  margin-top: var(--barra);
-  padding: 18px 12px calc(130px + env(safe-area-inset-bottom, 0px));
+  position: absolute;
+  inset: 0;
+  padding: 18px 12px;
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -394,7 +394,6 @@ html.area .icones {
 }
 
 html.area .desktop {
-  height: calc(100% - var(--barra));
   overflow: hidden;
   touch-action: none;
   user-select: none;
@@ -1307,11 +1306,13 @@ html.area .janela:not(.ativa) .semaforo button {
 /* Dock — visual da referência (devcelio.page), comportamento do portfólio */
 .dock {
   position: fixed;
-  left: 50%;
+  left: 0;
+  right: 0;
   bottom: 0;
   z-index: 950;
-  transform: translateX(-50%);
+  width: max-content;
   max-width: 100%;
+  margin-inline: auto;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background:
     linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
@@ -1501,15 +1502,13 @@ html.area .janela:not(.ativa) .semaforo button {
 }
 
 @media (max-width: 560px) {
-  .desktop {
-    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  :root {
+    --dock-h: 84px;
   }
 
   .dock {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    transform: none;
+    width: 100%;
+    max-width: none;
     border-radius: 0;
   }
 
@@ -1560,7 +1559,7 @@ html.area .janela {
   left: calc(var(--x, 4) * 1%);
   top: calc(var(--y, 4) * 1%);
   max-width: calc(100% - 24px);
-  max-height: calc(100% - 120px - (var(--y, 4) * 1%));
+  max-height: calc(100% - (var(--y, 4) * 1%) - 12px);
   min-width: 0;
   overflow: hidden;
 }
@@ -1574,11 +1573,24 @@ html.area .janela .jc {
   overscroll-behavior: contain;
 }
 
+html.area .janela .jc.sem-pad {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+html.area .janela .term {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
 html.area .janela.cheia {
   left: 12px !important;
   top: 12px !important;
   width: calc(100% - 24px) !important;
-  height: calc(100% - 100px);
+  height: calc(100% - 24px) !important;
   max-height: none;
 }
 

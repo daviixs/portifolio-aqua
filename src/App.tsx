@@ -168,7 +168,7 @@ export default function App() {
   })
 
   return (
-    <div className="app-shell">
+    <>
       <BootSplash />
       <MenuBar
         appTitle={appTitle}
@@ -184,6 +184,7 @@ export default function App() {
         onArrange={() => setPositions({})}
       />
 
+      <div className="app-shell">
       <main className="desktop" id="desktop">
         <DesktopMarquee enabled={desktopMode} />
         <DesktopIcons onOpenSection={openWindow} />
@@ -477,12 +478,13 @@ export default function App() {
           </div>
         </Window>
       </main>
+      </div>
 
       <Dock
         activeId={active}
         openIds={desktopMode ? open : new Set(dockItems.map((d) => d.id))}
         onOpen={openWindow}
       />
-    </div>
+    </>
   )
 }
