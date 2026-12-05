@@ -55,6 +55,16 @@ export const projects: Project[] = [
     liveUrl: 'https://grid360.app',
   },
   {
+    name: 'ReCall',
+    description:
+      'App macOS em SwiftUI que transforma notas do Obsidian em cartões de estudo com resposta escrita, correção por LLM e repetição espaçada (Anki SM-2).',
+    tags: ['SwiftUI', 'Hono', 'TypeScript', 'macOS'],
+    icon: '/icons/projects/recall.png',
+    preview: '/gifs/recall.png',
+    liveUrl: 'https://recall.davixs.com.br',
+    githubUrl: 'https://github.com/daviixs/recall',
+  },
+  {
     name: 'Foucusly',
     description:
       'App local-first de foco com Pomodoro, tarefas, projetos, relatórios e webhooks. React + Fastify + SQLite.',

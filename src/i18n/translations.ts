@@ -131,36 +131,41 @@ const projectsEn: Project[] = [
   {
     ...projectsPt[1],
     description:
-      'Local-first focus app with Pomodoro, tasks, projects, reports, and webhooks. React + Fastify + SQLite.',
+      'macOS SwiftUI app that turns Obsidian notes into study cards with written answers, LLM grading, and spaced repetition (Anki SM-2).',
   },
   {
     ...projectsPt[2],
     description:
-      'Turns your phone into a wireless mouse and keyboard for Mac/PC over local Wi-Fi, with an Expo app and a Rust agent.',
+      'Local-first focus app with Pomodoro, tasks, projects, reports, and webhooks. React + Fastify + SQLite.',
   },
   {
     ...projectsPt[3],
     description:
-      'Bio links platform with a customizable page, modern design, and simple link management.',
+      'Turns your phone into a wireless mouse and keyboard for Mac/PC over local Wi-Fi, with an Expo app and a Rust agent.',
   },
   {
     ...projectsPt[4],
     description:
-      'Secret Santa draws with wishlist, unique code, organizer approval, and results by email.',
+      'Bio links platform with a customizable page, modern design, and simple link management.',
   },
   {
     ...projectsPt[5],
+    description:
+      'Secret Santa draws with wishlist, unique code, organizer approval, and results by email.',
+  },
+  {
+    ...projectsPt[6],
     name: 'Your Academic Calendar',
     description:
       'Academic management with unified deadlines, notices, and schedules, plus email reminders.',
   },
   {
-    ...projectsPt[6],
+    ...projectsPt[7],
     description:
       'Smart chat scheduling: the user picks a service, enters details, and confirms a time slot.',
   },
   {
-    ...projectsPt[7],
+    ...projectsPt[8],
     description:
       'Imports WhatsApp chats from PDF, structures messages, and supports search by term, author, or date.',
   },
