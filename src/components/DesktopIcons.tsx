@@ -99,11 +99,10 @@ export function DesktopIcons({ onOpenSection }: Props) {
     index,
     source: projects[index],
   }))
-  const rightStack = projectItems.filter(
-    ({ source }) => source?.name !== 'Chat It' && source?.name !== 'GuardaZap',
-  )
+  const CALENDAR = 'Seu Calendário Acadêmico'
+  // Chat It sai da coluna e fica na mesma linha do calendário.
+  const rightStack = projectItems.filter(({ source }) => source?.name !== 'Chat It')
   const chatIt = projectItems.find(({ source }) => source?.name === 'Chat It')
-  const guardaZap = projectItems.find(({ source }) => source?.name === 'GuardaZap')
 
   return (
     <div className="icones" aria-label="Desktop">
@@ -140,28 +139,25 @@ export function DesktopIcons({ onOpenSection }: Props) {
       </div>
 
       <div className="icones__lado icones__direita">
-        {rightStack.map(({ project, index }) => (
-          <ProjectIcon
-            key={project.name}
-            project={project}
-            index={index}
-            calendarName={t.calendarName}
-          />
-        ))}
-        {chatIt && guardaZap ? (
-          <div className="icones__par">
+        {rightStack.map(({ project, index, source }) =>
+          source?.name === CALENDAR && chatIt ? (
+            <div className="icones__par" key={project.name}>
+              <ProjectIcon project={project} index={index} calendarName={t.calendarName} />
+              <ProjectIcon
+                project={chatIt.project}
+                index={chatIt.index}
+                calendarName={t.calendarName}
+              />
+            </div>
+          ) : (
             <ProjectIcon
-              project={chatIt.project}
-              index={chatIt.index}
+              key={project.name}
+              project={project}
+              index={index}
               calendarName={t.calendarName}
             />
-            <ProjectIcon
-              project={guardaZap.project}
-              index={guardaZap.index}
-              calendarName={t.calendarName}
-            />
-          </div>
-        ) : null}
+          ),
+        )}
       </div>
     </div>
   )

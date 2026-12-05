@@ -60,7 +60,7 @@ export const projects: Project[] = [
       'App macOS em SwiftUI que transforma notas do Obsidian em cartões de estudo com resposta escrita, correção por LLM e repetição espaçada (Anki SM-2).',
     tags: ['SwiftUI', 'Hono', 'TypeScript', 'macOS'],
     icon: '/icons/projects/recall.png',
-    preview: '/gifs/recall.png',
+    preview: '/gifs/recall.gif',
     liveUrl: 'https://recall.davixs.com.br',
     githubUrl: 'https://github.com/daviixs/recall',
   },
