@@ -773,7 +773,25 @@ html.area .janela:not(.ativa) .semaforo button {
   align-items: start;
 }
 
+.sobre__texto {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
+}
+
+.sobre > .servicos {
+  grid-column: 1;
+  grid-row: 2;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 0;
+  text-align: center;
+}
+
 .sobre .foto {
+  grid-column: 1;
+  grid-row: 1;
   border: 1px solid #9a9a9a;
   border-radius: 4px;
   overflow: hidden;
@@ -1659,6 +1677,18 @@ html.area .janela.abrindo {
 
   .sobre .foto {
     width: min(190px, 100%);
+  }
+
+  .sobre .foto,
+  .sobre__texto,
+  .sobre > .servicos {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .sobre > .servicos {
+    flex-direction: row;
+    text-align: left;
   }
 
   .lista-projetos li {

@@ -199,7 +199,7 @@ export default function App() {
           <figure className="foto">
             <img src={profile.avatar} alt={t.about.photoAlt} width={400} height={400} />
           </figure>
-          <div>
+          <div className="sobre__texto">
             <p className="arroba">{profile.handle}</p>
             <h1>{profile.name}</h1>
             <p className="lead">{t.profile.bio}</p>
@@ -230,11 +230,6 @@ export default function App() {
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>
               </dd>
             </dl>
-            <div className="servicos">
-              {t.services.map((s) => (
-                <span key={s}>{s}</span>
-              ))}
-            </div>
             <div style={{ marginTop: 14 }}>
               <button
                 type="button"
@@ -244,6 +239,11 @@ export default function App() {
                 {t.about.cta} <span aria-hidden="true">→</span>
               </button>
             </div>
+          </div>
+          <div className="servicos">
+            {t.services.map((s) => (
+              <span key={s}>{s}</span>
+            ))}
           </div>
         </Window>
 
